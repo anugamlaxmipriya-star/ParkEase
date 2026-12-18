@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="900" viewBox="0 0 1400 900" role="img" aria-labelledby="title desc">
+  <title id="title">ParkEase use case diagram</title>
+  <desc id="desc">Driver use cases and administrator API capabilities inside the ParkEase system boundary.</desc>
+  <style>
+    .title{font:700 29px 'Segoe UI',Arial,sans-serif;fill:#1e3a8a}.sub{font:16px 'Segoe UI',Arial,sans-serif;fill:#475569}
+    .boundary{fill:#fff;stroke:#93a9cf;stroke-width:2.5}.ellipse{fill:#eff6ff;stroke:#1d4ed8;stroke-width:2}
+    .actorLine{stroke:#94a3b8;stroke-width:1.6}.actor{stroke:#1e3a8a;stroke-width:4;fill:none}
+    .label{font:15px 'Segoe UI',Arial,sans-serif;fill:#172033;text-anchor:middle}.actorLabel{font:600 17px 'Segoe UI',Arial,sans-serif;fill:#1e3a8a;text-anchor:middle}
+  </style>
+  <rect width="1400" height="900" fill="#fff"/>
+  <text class="title" x="42" y="52">Use Case Diagram</text>
+  <text class="sub" x="44" y="82">Driver-facing functions and protected administration APIs</text>
+  <rect class="boundary" x="305" y="120" width="810" height="700" rx="10"/>
+  <text class="actorLabel" x="710" y="151">ParkEase System</text>
+  <g class="actor">
+    <circle cx="130" cy="370" r="28"/><path d="M130 398 V475 M92 425 H168 M130 475 L98 520 M130 475 L162 520"/>
+    <circle cx="1270" cy="370" r="28"/><path d="M1270 398 V475 M1232 425 H1308 M1270 475 L1238 520 M1270 475 L1302 520"/>
+  </g>
+  <text class="actorLabel" x="130" y="555">Driver</text><text class="actorLabel" x="1270" y="555">Administrator</text>
+  <g class="actorLine">
+    <path d="M168 425 L380 210 M168 425 L380 280 M168 425 L380 350 M168 425 L380 420 M168 425 L380 490 M168 425 L380 560 M168 425 L380 630 M168 425 L380 700"/>
+    <path d="M1232 425 L1040 210 M1232 425 L1040 280 M1232 425 L1040 350 M1232 425 L1040 420 M1232 425 L1040 490 M1232 425 L1040 560 M1232 425 L1040 630"/>
+  </g>
+  <g>
+    <ellipse class="ellipse" cx="500" cy="210" rx="120" ry="29"/><text class="label" x="500" y="215">Search facilities</text>
+    <ellipse class="ellipse" cx="500" cy="280" rx="120" ry="29"/><text class="label" x="500" y="275"><tspan x="500">Inspect bays and</tspan><tspan x="500" dy="18">availability</tspan></text>
+    <ellipse class="ellipse" cx="500" cy="350" rx="120" ry="29"/><text class="label" x="500" y="355">Register / sign in</text>
+    <ellipse class="ellipse" cx="500" cy="420" rx="120" ry="29"/><text class="label" x="500" y="415"><tspan x="500">Select bay and</tspan><tspan x="500" dy="18">schedule</tspan></text>
+    <ellipse class="ellipse" cx="500" cy="490" rx="120" ry="29"/><text class="label" x="500" y="495">Simulate payment</text>
+    <ellipse class="ellipse" cx="500" cy="560" rx="120" ry="29"/><text class="label" x="500" y="565">View bookings</text>
+    <ellipse class="ellipse" cx="500" cy="630" rx="120" ry="29"/><text class="label" x="500" y="635">Cancel eligible booking</text>
+    <ellipse class="ellipse" cx="500" cy="700" rx="120" ry="29"/><text class="label" x="500" y="705">Update profile / password</text>
+    <ellipse class="ellipse" cx="920" cy="210" rx="120" ry="29"/><text class="label" x="920" y="215">Dashboard metrics</text>
+    <ellipse class="ellipse" cx="920" cy="280" rx="120" ry="29"/><text class="label" x="920" y="285">Manage users / roles</text>
+    <ellipse class="ellipse" cx="920" cy="350" rx="120" ry="29"/><text class="label" x="920" y="345"><tspan x="920">Manage facilities</tspan><tspan x="920" dy="18">and bays</tspan></text>
+    <ellipse class="ellipse" cx="920" cy="420" rx="120" ry="29"/><text class="label" x="920" y="415"><tspan x="920">Manage booking</tspan><tspan x="920" dy="18">statuses</tspan></text>
+    <ellipse class="ellipse" cx="920" cy="490" rx="120" ry="29"/><text class="label" x="920" y="495">Review payments</text>
+    <ellipse class="ellipse" cx="920" cy="560" rx="120" ry="29"/><text class="label" x="920" y="565">Search facilities</text>
+    <ellipse class="ellipse" cx="920" cy="630" rx="120" ry="29"/><text class="label" x="920" y="625"><tspan x="920">Inspect bays and</tspan><tspan x="920" dy="18">availability</tspan></text>
+  </g>
+  <text class="label" x="710" y="785">Administration is implemented as protected APIs; no admin screen is present in the React UI.</text>
+</svg>

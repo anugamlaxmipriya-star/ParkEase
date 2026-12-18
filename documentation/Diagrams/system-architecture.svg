@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720" role="img" aria-labelledby="title desc">
+  <title id="title">ParkEase system architecture</title>
+  <desc id="desc">Browser, React frontend, Spring Boot REST layers, MySQL, demo simulator, and optional Razorpay TEST gateway.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1d4ed8"/></marker>
+    <marker id="arrowGreen" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#059669"/></marker>
+    <marker id="arrowAmber" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#d97706"/></marker>
+    <style>
+      .title{font:700 30px 'Segoe UI',Arial,sans-serif;fill:#1e3a8a}.sub{font:16px 'Segoe UI',Arial,sans-serif;fill:#475569}
+      .box{fill:#eff6ff;stroke:#1d4ed8;stroke-width:2}.store{fill:#ecfdf5;stroke:#059669;stroke-width:2}
+      .demo{fill:#ecfdf5;stroke:#059669;stroke-width:2}.gateway{fill:#fffbeb;stroke:#d97706;stroke-width:2}
+      .label{font:600 16px 'Segoe UI',Arial,sans-serif;fill:#172033;text-anchor:middle}
+      .edge{stroke:#1d4ed8;stroke-width:3;fill:none;marker-end:url(#arrow)}
+      .edgeG{stroke:#059669;stroke-width:3;fill:none;marker-end:url(#arrowGreen)}
+      .edgeA{stroke:#d97706;stroke-width:3;fill:none;stroke-dasharray:8 6;marker-end:url(#arrowAmber)}
+      .small{font:14px 'Segoe UI',Arial,sans-serif;fill:#475569;text-anchor:middle}
+    </style>
+  </defs>
+  <rect width="1200" height="720" fill="#ffffff"/>
+  <text class="title" x="42" y="52">System Architecture</text>
+  <text class="sub" x="44" y="82">Browser UI, REST services, database persistence, and payment paths</text>
+  <g>
+    <rect class="box" x="22" y="210" rx="14" width="150" height="126"/><text class="label" x="97" y="262"><tspan x="97">Driver /</tspan><tspan x="97" dy="23">Administrator</tspan></text>
+    <rect class="box" x="188" y="210" rx="14" width="150" height="126"/><text class="label" x="263" y="273">Browser</text>
+    <rect class="box" x="354" y="210" rx="14" width="150" height="126"/><text class="label" x="429" y="262"><tspan x="429">React SPA</tspan><tspan x="429" dy="23">Vite</tspan></text>
+    <rect class="box" x="520" y="210" rx="14" width="150" height="126"/><text class="label" x="595" y="250"><tspan x="595">Spring Boot</tspan><tspan x="595" dy="23">REST</tspan><tspan x="595" dy="23">Controllers</tspan></text>
+    <rect class="box" x="686" y="210" rx="14" width="150" height="126"/><text class="label" x="761" y="262"><tspan x="761">Application</tspan><tspan x="761" dy="23">Services</tspan></text>
+    <rect class="box" x="852" y="210" rx="14" width="150" height="126"/><text class="label" x="927" y="250"><tspan x="927">Spring Data</tspan><tspan x="927" dy="23">JPA</tspan><tspan x="927" dy="23">Repositories</tspan></text>
+    <rect class="store" x="1018" y="210" rx="14" width="160" height="126"/><text class="label" x="1098" y="262"><tspan x="1098">MySQL</tspan><tspan x="1098" dy="23">parkease_db</tspan></text>
+  </g>
+  <path class="edge" d="M172 273 H183"/><text class="small" x="177" y="251">use</text>
+  <path class="edge" d="M338 273 H349"/><text class="small" x="343" y="251">render</text>
+  <path class="edge" d="M504 273 H515"/><text class="small" x="509" y="251">/api</text>
+  <path class="edge" d="M670 273 H681"/><text class="small" x="675" y="251">invoke</text>
+  <path class="edge" d="M836 273 H847"/><text class="small" x="841" y="251">query</text>
+  <path class="edge" d="M1002 273 H1013"/><text class="small" x="1007" y="251">JDBC</text>
+  <rect class="demo" x="370" y="500" rx="14" width="330" height="112"/>
+  <text class="label" x="535" y="542"><tspan x="535">DEMO Payment Simulator</tspan><tspan x="535" dy="24">Active frontend checkout</tspan></text>
+  <rect class="gateway" x="790" y="500" rx="14" width="355" height="112"/>
+  <text class="label" x="967" y="542"><tspan x="967">Razorpay TEST Gateway</tspan><tspan x="967" dy="24">Backend capability; not current UI flow</tspan></text>
+  <path class="edgeG" d="M761 337 V430 H535 V495"/>
+  <path class="edgeA" d="M790 337 V455 H967 V495"/>
+  <text class="small" x="598" y="650">The demo flow persists payment orders and results through the same backend/database.</text>
+</svg>

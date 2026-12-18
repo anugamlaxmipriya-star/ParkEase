@@ -1,0 +1,26 @@
+# Compiled class files & build outputs
+backend/target/
+*.class
+*.jar
+*.war
+*.ear
+
+# IDE & Editor files
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+.settings/
+.classpath
+.project
+
+# OS & Logs
+.DS_Store
+Thumbs.db
+*.log
+logs/
+
+# Environment & Local overrides
+.env
+application-local.properties

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1300" height="1000" viewBox="0 0 1300 1000" role="img" aria-labelledby="title desc">
+  <title id="title">ParkEase booking and payment sequence diagram</title>
+  <desc id="desc">Driver, React UI, Spring Boot API, and MySQL participants show pending order creation and success/failure outcomes.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#1d4ed8"/></marker>
+    <marker id="arrowTeal" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#0284c7"/></marker>
+    <style>
+      .title{font:700 29px 'Segoe UI',Arial,sans-serif;fill:#1e3a8a}.sub{font:16px 'Segoe UI',Arial,sans-serif;fill:#475569}
+      .head{fill:#eff6ff;stroke:#1d4ed8;stroke-width:2}.lifeline{stroke:#9eb4d8;stroke-width:2;stroke-dasharray:7 7}
+      .label{font:600 17px 'Segoe UI',Arial,sans-serif;fill:#172033;text-anchor:middle}
+      .msg{stroke:#1d4ed8;stroke-width:2.5;marker-end:url(#arrow)}.ret{stroke:#0284c7;stroke-width:2.5;marker-end:url(#arrowTeal)}
+      .txt{font:14px 'Segoe UI',Arial,sans-serif;fill:#172033;text-anchor:middle}
+      .frame{fill:#f8fbff;stroke:#93a9cf;stroke-width:1.5;stroke-dasharray:7 5}.note{fill:#fef2f2;stroke:#dc2626;stroke-width:1.5}
+    </style>
+  </defs>
+  <rect width="1300" height="1000" fill="#fff"/>
+  <text class="title" x="42" y="52">Booking and Payment Sequence</text>
+  <text class="sub" x="44" y="82">Only a successful server-processed outcome creates a confirmed demo booking</text>
+  <rect class="head" x="70" y="130" rx="12" width="210" height="76"/><text class="label" x="175" y="176">Driver</text>
+  <rect class="head" x="370" y="130" rx="12" width="210" height="76"/><text class="label" x="475" y="176">React UI</text>
+  <rect class="head" x="670" y="130" rx="12" width="240" height="76"/><text class="label" x="790" y="176">Spring Boot API</text>
+  <rect class="head" x="1000" y="130" rx="12" width="220" height="76"/><text class="label" x="1110" y="176">MySQL</text>
+  <path class="lifeline" d="M175 206 V905 M475 206 V905 M790 206 V905 M1110 206 V905"/>
+  <path class="msg" d="M175 250 H468"/><text class="txt" x="320" y="238">1. Select bay and submit checkout</text>
+  <path class="msg" d="M475 310 H782"/><text class="txt" x="630" y="298">2. POST /api/payments/demo/orders</text>
+  <path class="msg" d="M790 370 H1102"/><text class="txt" x="945" y="358">3. Validate; persist PENDING order</text>
+  <path class="ret" d="M1110 420 H798"/><text class="txt" x="955" y="408">4. Order stored</text>
+  <path class="ret" d="M790 470 H483"/><text class="txt" x="635" y="458">5. Return order amount and details</text>
+  <path class="msg" d="M475 530 H183"/><text class="txt" x="330" y="518">6. Display DEMO outcome choices</text>
+  <path class="msg" d="M175 590 H468"/><text class="txt" x="320" y="578">7. Select success or failure</text>
+  <path class="msg" d="M475 650 H782"/><text class="txt" x="630" y="638">8. POST /orders/{id}/simulate</text>
+  <rect class="frame" x="620" y="690" width="610" height="190" rx="8"/>
+  <text class="label" x="645" y="718" text-anchor="start">alt — simulator outcome</text>
+  <path class="msg" d="M790 760 H1102"/><text class="txt" x="950" y="748">SUCCESS: save booking + DEMO_SUCCESS payment</text>
+  <path class="ret" d="M1110 812 H798"/><text class="txt" x="955" y="800">Mark order PAID; return booking</text>
+  <path class="ret" d="M790 870 H483"/><text class="txt" x="635" y="858">Navigate to My Bookings</text>
+  <rect class="note" x="70" y="735" rx="12" width="450" height="112"/>
+  <text class="label" x="295" y="774"><tspan x="295">FAILED outcome</tspan><tspan x="295" dy="25">Order becomes FAILED; no booking</tspan></text>
+  <text class="txt" x="650" y="940">Failure does not create a confirmed booking or a DEMO_SUCCESS payment.</text>
+</svg>

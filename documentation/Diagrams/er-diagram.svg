@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="980" viewBox="0 0 1400 980" role="img" aria-labelledby="title desc">
+  <title id="title">ParkEase entity relationship diagram</title>
+  <desc id="desc">Users, locations, slots, bookings, payments, and payment orders with their foreign-key relationships.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#1d4ed8"/></marker>
+    <style>
+      .title{font:700 29px 'Segoe UI',Arial,sans-serif;fill:#1e3a8a}.sub{font:16px 'Segoe UI',Arial,sans-serif;fill:#475569}
+      .card{fill:#fff;stroke:#93a9cf;stroke-width:2}.head{fill:#1e3a8a}
+      .entity{font:700 17px 'Segoe UI',Arial,sans-serif;fill:#fff}.field{font:14px 'Segoe UI',Arial,sans-serif;fill:#172033}
+      .edge{stroke:#1d4ed8;stroke-width:2.5;fill:none;marker-end:url(#arrow)}.optional{stroke:#d97706;stroke-width:2.5;fill:none;stroke-dasharray:7 5;marker-end:url(#arrow)}
+      .rel{font:600 13px 'Segoe UI',Arial,sans-serif;fill:#1e3a8a;text-anchor:middle}
+    </style>
+  </defs>
+  <rect width="1400" height="980" fill="#fff"/>
+  <text class="title" x="42" y="50">Entity Relationship Diagram</text>
+  <text class="sub" x="44" y="80">Core MySQL entities, primary/foreign keys, and cardinality</text>
+  <path class="edge" d="M365 265 C420 335 465 430 530 560"/><text class="rel" x="425" y="405">1 : many</text>
+  <path class="edge" d="M870 215 H1035"/><text class="rel" x="950" y="198">1 : many</text>
+  <path class="edge" d="M1035 315 C970 390 920 470 870 560"/><text class="rel" x="970" y="445">1 : many</text>
+  <path class="edge" d="M530 700 C470 755 420 790 365 820"/><text class="rel" x="450" y="770">1 : 0..1</text>
+  <path class="edge" d="M1190 370 V560"/><text class="rel" x="1245" y="472">1 : many</text>
+  <path class="optional" d="M205 145 V112 H1380 V700 H1357"/><text class="rel" x="730" y="132">1 : many payment orders</text>
+  <path class="optional" d="M870 650 H1035"/><text class="rel" x="950" y="632">0..1 : 0..1</text>
+  <g>
+    <rect class="card" x="45" y="145" width="320" height="250" rx="8"/><rect class="head" x="45" y="145" width="320" height="43" rx="8"/><text class="entity" x="62" y="174">USERS</text>
+    <text class="field" x="62" y="220">PK  user_id</text><text class="field" x="62" y="252">name, email (unique), phone</text><text class="field" x="62" y="284">password hash, role</text><text class="field" x="62" y="316">created_at</text>
+    <rect class="card" x="530" y="145" width="340" height="250" rx="8"/><rect class="head" x="530" y="145" width="340" height="43" rx="8"/><text class="entity" x="547" y="174">PARKING_LOCATIONS</text>
+    <text class="field" x="547" y="220">PK  location_id</text><text class="field" x="547" y="252">name, country, state, district</text><text class="field" x="547" y="284">city, area, address</text><text class="field" x="547" y="316">total_slots, price_per_hour</text>
+    <rect class="card" x="1035" y="145" width="320" height="250" rx="8"/><rect class="head" x="1035" y="145" width="320" height="43" rx="8"/><text class="entity" x="1052" y="174">PARKING_SLOTS</text>
+    <text class="field" x="1052" y="220">PK  slot_id</text><text class="field" x="1052" y="252">FK  location_id</text><text class="field" x="1052" y="284">slot_number (unique/location)</text><text class="field" x="1052" y="316">slot_type, status</text>
+    <rect class="card" x="530" y="560" width="340" height="250" rx="8"/><rect class="head" x="530" y="560" width="340" height="43" rx="8"/><text class="entity" x="547" y="589">BOOKINGS</text>
+    <text class="field" x="547" y="635">PK  booking_id; unique booking_code</text><text class="field" x="547" y="667">FK  user_id, slot_id</text><text class="field" x="547" y="699">booking_date, entry_time, exit_time</text><text class="field" x="547" y="731">total_amount, booking_status</text>
+    <rect class="card" x="45" y="720" width="320" height="220" rx="8"/><rect class="head" x="45" y="720" width="320" height="43" rx="8"/><text class="entity" x="62" y="749">PAYMENTS</text>
+    <text class="field" x="62" y="795">PK  payment_id; unique FK booking_id</text><text class="field" x="62" y="827">amount, method, payment_status</text><text class="field" x="62" y="859">payment_date, transaction_ref</text><text class="field" x="62" y="891">payment_provider</text>
+    <rect class="card" x="1035" y="560" width="320" height="300" rx="8"/><rect class="head" x="1035" y="560" width="320" height="43" rx="8"/><text class="entity" x="1052" y="589">PAYMENT_ORDERS</text>
+    <text class="field" x="1052" y="635">PK  payment_order_id</text><text class="field" x="1052" y="667">unique order_id, idempotency_key</text><text class="field" x="1052" y="699">FK  user_id, slot_id</text><text class="field" x="1052" y="731">nullable unique FK booking_id</text><text class="field" x="1052" y="763">date/time, amount, order_status</text><text class="field" x="1052" y="795">expires_at</text>
+  </g>
+  <text class="rel" x="700" y="900">A completed checkout links one payment order to at most one booking and one payment record.</text>
+</svg>

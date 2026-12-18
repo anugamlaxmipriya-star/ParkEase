@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="850" viewBox="0 0 1400 850" role="img" aria-labelledby="title desc">
+  <title id="title">ParkEase reservation data flow diagram</title>
+  <desc id="desc">Search, validation, price quote, pending demo order, success/failure outcome, and booking persistence.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1d4ed8"/></marker>
+    <marker id="arrowGreen" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#059669"/></marker>
+    <marker id="arrowRed" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <style>
+      .title{font:700 29px 'Segoe UI',Arial,sans-serif;fill:#1e3a8a}.sub{font:16px 'Segoe UI',Arial,sans-serif;fill:#475569}
+      .box{fill:#eff6ff;stroke:#1d4ed8;stroke-width:2}.store{fill:#ecfdf5;stroke:#059669;stroke-width:2}
+      .pending{fill:#fffbeb;stroke:#d97706;stroke-width:2}.success{fill:#ecfdf5;stroke:#059669;stroke-width:2}.failure{fill:#fef2f2;stroke:#dc2626;stroke-width:2}
+      .label{font:600 18px 'Segoe UI',Arial,sans-serif;fill:#172033;text-anchor:middle}
+      .small{font:14px 'Segoe UI',Arial,sans-serif;fill:#475569;text-anchor:middle}
+      .edge{stroke:#1d4ed8;stroke-width:3;fill:none;marker-end:url(#arrow)}.edgeG{stroke:#059669;stroke-width:3;fill:none;marker-end:url(#arrowGreen)}.edgeR{stroke:#dc2626;stroke-width:3;fill:none;marker-end:url(#arrowRed)}
+    </style>
+  </defs>
+  <rect width="1400" height="850" fill="#fff"/>
+  <text class="title" x="42" y="52">Reservation Data Flow — Level 1</text>
+  <text class="sub" x="44" y="82">The backend validates the reservation and amount before processing the selected demo outcome</text>
+  <rect class="box" x="38" y="345" rx="16" width="205" height="128"/><text class="label" x="140" y="391"><tspan x="140">Driver</tspan><tspan x="140" dy="25">searches and</tspan><tspan x="140" dy="25">selects a bay</tspan></text>
+  <rect class="box" x="300" y="130" rx="16" width="260" height="130"/><text class="label" x="430" y="175"><tspan x="430">1. Search facilities</tspan><tspan x="430" dy="25">and inspect bays</tspan></text>
+  <rect class="store" x="675" y="105" rx="16" width="260" height="115"/><text class="label" x="805" y="150"><tspan x="805">Facility and bay</tspan><tspan x="805" dy="25">records</tspan></text>
+  <rect class="box" x="300" y="375" rx="16" width="280" height="150"/><text class="label" x="440" y="420"><tspan x="440">2. Authenticate, validate</tspan><tspan x="440" dy="25">time window, bay,</tspan><tspan x="440" dy="25">and server price</tspan></text>
+  <rect class="pending" x="675" y="385" rx="16" width="250" height="130"/><text class="label" x="800" y="430"><tspan x="800">3. Create PENDING</tspan><tspan x="800" dy="25">payment order</tspan></text>
+  <rect class="box" x="675" y="640" rx="16" width="250" height="120"/><text class="label" x="800" y="680"><tspan x="800">4. User chooses</tspan><tspan x="800" dy="25">DEMO outcome</tspan></text>
+  <rect class="success" x="1050" y="315" rx="16" width="300" height="150"/><text class="label" x="1200" y="360"><tspan x="1200">SUCCESS</tspan><tspan x="1200" dy="25">CONFIRMED booking</tspan><tspan x="1200" dy="25">+ DEMO_SUCCESS payment</tspan></text>
+  <rect class="success" x="1050" y="485" rx="14" width="300" height="72"/><text class="label" x="1200" y="529">My Bookings response</text>
+  <rect class="failure" x="1050" y="590" rx="16" width="300" height="135"/><text class="label" x="1200" y="632"><tspan x="1200">FAILED</tspan><tspan x="1200" dy="25">Order marked FAILED;</tspan><tspan x="1200" dy="25">no booking created</tspan></text>
+  <path class="edge" d="M243 380 C270 340 275 240 298 215"/><text class="small" x="265" y="292">search</text>
+  <path class="edge" d="M560 190 H670"/><text class="small" x="615" y="173">query data</text>
+  <path class="edge" d="M243 430 H295"/><text class="small" x="270" y="410">reservation</text>
+  <path class="edge" d="M580 450 H670"/><text class="small" x="625" y="430">valid request</text>
+  <path class="edge" d="M800 515 V635"/><text class="small" x="865" y="580">order details</text>
+  <path class="edge" d="M925 675 C980 650 1005 450 1045 420"/><text class="small" x="1002" y="525">SUCCESS</text>
+  <path class="edgeR" d="M925 700 H1045"/><text class="small" x="985" y="680">FAILED</text>
+  <path class="edgeG" d="M1200 465 V480"/>
+  <text class="small" x="700" y="800">Time-window overlap checks include confirmed/active bookings and non-expired pending orders.</text>
+</svg>

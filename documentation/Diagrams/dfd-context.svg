@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720" role="img" aria-labelledby="title desc">
+  <title id="title">ParkEase context data flow diagram</title>
+  <desc id="desc">Drivers and administrators exchange requests with ParkEase, which reads and writes MySQL and optionally uses Razorpay TEST.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1d4ed8"/></marker>
+    <marker id="arrowTeal" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#0284c7"/></marker>
+    <marker id="arrowAmber" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#d97706"/></marker>
+    <style>
+      .title{font:700 29px 'Segoe UI',Arial,sans-serif;fill:#1e3a8a}.sub{font:16px 'Segoe UI',Arial,sans-serif;fill:#475569}
+      .actor{fill:#ffffff;stroke:#1d4ed8;stroke-width:2}.sys{fill:#eff6ff;stroke:#1d4ed8;stroke-width:3}
+      .db{fill:#ecfdf5;stroke:#059669;stroke-width:2}.gateway{fill:#fffbeb;stroke:#d97706;stroke-width:2}
+      .label{font:600 19px 'Segoe UI',Arial,sans-serif;fill:#172033;text-anchor:middle}
+      .small{font:14px 'Segoe UI',Arial,sans-serif;fill:#475569;text-anchor:middle}
+      .req{stroke:#1d4ed8;stroke-width:3;fill:none;marker-end:url(#arrow)}.resp{stroke:#0284c7;stroke-width:3;fill:none;marker-end:url(#arrowTeal)}
+      .opt{stroke:#d97706;stroke-width:3;stroke-dasharray:8 6;fill:none;marker-end:url(#arrowAmber)}
+    </style>
+  </defs>
+  <rect width="1200" height="720" fill="#fff"/>
+  <text class="title" x="42" y="52">Context Data Flow Diagram — Level 0</text>
+  <text class="sub" x="44" y="82">External actors and systems around the ParkEase application boundary</text>
+  <rect class="actor" x="58" y="205" rx="16" width="220" height="96"/><text class="label" x="168" y="260">Driver</text>
+  <rect class="actor" x="58" y="425" rx="16" width="220" height="96"/><text class="label" x="168" y="480">Administrator</text>
+  <rect class="sys" x="435" y="275" rx="28" width="340" height="165"/>
+  <text class="label" x="605" y="337"><tspan x="605">ParkEase</tspan><tspan x="605" dy="27">Web Application</tspan><tspan x="605" dy="27">and REST API</tspan></text>
+  <rect class="db" x="922" y="175" rx="16" width="225" height="100"/><text class="label" x="1034" y="216"><tspan x="1034">MySQL</tspan><tspan x="1034" dy="24">application records</tspan></text>
+  <rect class="gateway" x="900" y="455" rx="16" width="270" height="106"/><text class="label" x="1035" y="495"><tspan x="1035">Razorpay TEST</tspan><tspan x="1035" dy="24">optional gateway</tspan></text>
+  <path class="req" d="M278 228 C335 228 370 300 430 316"/><text class="small" x="340" y="220">search, account, reservation</text>
+  <path class="resp" d="M430 363 C370 345 335 283 278 278"/><text class="small" x="350" y="372">facility and booking results</text>
+  <path class="req" d="M278 457 C340 457 372 415 430 404"/><text class="small" x="345" y="433">management requests</text>
+  <path class="resp" d="M430 427 C370 470 335 500 278 500"/><text class="small" x="345" y="500">dashboard and records</text>
+  <path class="req" d="M775 312 C835 278 860 240 918 227"/><text class="small" x="846" y="265">read / write</text>
+  <path class="resp" d="M918 260 C862 300 836 345 775 355"/>
+  <path class="opt" d="M760 425 C815 460 840 490 896 500"/><text class="small" x="825" y="452">optional TEST calls</text>
+</svg>
